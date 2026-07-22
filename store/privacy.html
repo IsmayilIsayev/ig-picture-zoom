@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Picture Zoom & HD Downloader for Instagram</title>
+<meta name="description" content="Privacy policy for the Picture Zoom & HD Downloader for Instagram browser extension. No user data is collected.">
+</head>
+<body>
+<style>
+  :root {
+    --bg: #fbfaf8;
+    --surface: #ffffff;
+    --fg: #1b1b20;
+    --muted: #6c6c76;
+    --border: #e9e7e2;
+    --accent: #0077c8;
+    --good: #1f9d63;
+    --good-bg: #eaf6ef;
+    --good-bd: #c3e7d1;
+    --maxw: 700px;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+    --mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e0e11; --surface: #16161a; --fg: #ececef; --muted: #9a9aa4;
+      --border: #26262d; --accent: #5cb4ff; --good: #37c47f; --good-bg: #12251c; --good-bd: #1f5138;
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #fbfaf8; --surface: #ffffff; --fg: #1b1b20; --muted: #6c6c76;
+    --border: #e9e7e2; --accent: #0077c8; --good: #1f9d63; --good-bg: #eaf6ef; --good-bd: #c3e7d1;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0e0e11; --surface: #16161a; --fg: #ececef; --muted: #9a9aa4;
+    --border: #26262d; --accent: #5cb4ff; --good: #37c47f; --good-bg: #12251c; --good-bd: #1f5138;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+  }
+  .top-rule {
+    height: 4px;
+    background: linear-gradient(90deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
+  }
+  .wrap {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: clamp(28px, 6vw, 64px) clamp(20px, 5vw, 36px) 72px;
+  }
+
+  header { display: flex; flex-direction: column; gap: 6px; }
+  .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+  .brand svg { width: 46px; height: 46px; border-radius: 11px; flex: 0 0 auto; box-shadow: 0 3px 10px rgba(0,0,0,.14); }
+  .brand .name { font-family: var(--sans); font-weight: 700; font-size: 15px; letter-spacing: -.1px; }
+  .brand .kind { font-family: var(--mono); font-size: 11.5px; color: var(--muted); letter-spacing: .3px; }
+
+  .eyebrow {
+    font-family: var(--sans);
+    text-transform: uppercase;
+    letter-spacing: .16em;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  h1 {
+    font-family: var(--sans);
+    font-weight: 800;
+    font-size: clamp(28px, 5vw, 37px);
+    line-height: 1.12;
+    letter-spacing: -.02em;
+    text-wrap: balance;
+    margin: 6px 0 10px;
+  }
+  .meta { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+  .lede { color: var(--muted); font-size: 19px; margin: 18px 0 0; max-width: 60ch; }
+
+  .callout {
+    margin: 34px 0;
+    background: var(--good-bg);
+    border: 1px solid var(--good-bd);
+    border-radius: 16px;
+    padding: 26px 28px;
+  }
+  .callout .big {
+    font-family: var(--sans);
+    font-weight: 800;
+    font-size: clamp(20px, 3.4vw, 25px);
+    letter-spacing: -.01em;
+    color: var(--fg);
+    margin: 0 0 8px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .callout .check {
+    width: 26px; height: 26px; flex: 0 0 auto; border-radius: 50%;
+    background: var(--good); display: inline-flex; align-items: center; justify-content: center;
+  }
+  .callout .check svg { width: 15px; height: 15px; }
+  .callout p { margin: 0; font-size: 16.5px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .chip {
+    font-family: var(--sans); font-size: 13px; font-weight: 600;
+    background: var(--surface); border: 1px solid var(--good-bd);
+    color: var(--fg); padding: 6px 13px; border-radius: 999px;
+  }
+
+  section { margin-top: 34px; }
+  h2 {
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  p { margin: 0 0 14px; }
+  a { color: var(--accent); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+  .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .list li { position: relative; padding-left: 24px; }
+  .list li::before {
+    content: ""; position: absolute; left: 4px; top: .72em;
+    width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+  }
+
+  .perm { display: flex; flex-direction: column; gap: 14px; }
+  .perm .row {
+    display: grid; grid-template-columns: 168px 1fr; gap: 6px 20px;
+    padding: 14px 0; border-bottom: 1px solid var(--border);
+  }
+  .perm .row:last-child { border-bottom: 0; }
+  .perm code {
+    font-family: var(--mono); font-size: 13.5px; font-weight: 600;
+    color: var(--accent); align-self: start; word-break: break-word;
+  }
+  .perm .desc { font-size: 16.5px; }
+  @media (max-width: 520px) {
+    .perm .row { grid-template-columns: 1fr; gap: 4px; }
+  }
+
+  footer {
+    margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--border);
+    font-size: 14px; color: var(--muted); font-style: italic;
+  }
+</style>
+
+<div class="top-rule"></div>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 128 128" aria-hidden="true">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#feda75"/>
+            <stop offset=".3" stop-color="#fa7e1e"/>
+            <stop offset=".55" stop-color="#d62976"/>
+            <stop offset=".8" stop-color="#962fbf"/>
+            <stop offset="1" stop-color="#4f5bd5"/>
+          </linearGradient>
+        </defs>
+        <rect width="128" height="128" rx="30" fill="url(#g)"/>
+        <circle cx="55" cy="52" r="23" fill="none" stroke="#fff" stroke-width="9"/>
+        <line x1="72" y1="69" x2="95" y2="92" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <div class="name">Picture Zoom &amp; HD Downloader</div>
+        <div class="kind">browser extension &middot; for Instagram</div>
+      </div>
+    </div>
+
+    <div class="eyebrow">Privacy Policy</div>
+    <h1>Your data stays yours. We never see it.</h1>
+    <div class="meta">Last updated&nbsp;&mdash;&nbsp;July 23, 2026</div>
+    <p class="lede">This extension is built to do one thing well: help you view and save the Instagram images you're already looking at — without collecting anything about you.</p>
+  </header>
+
+  <div class="callout">
+    <div class="big">
+      <span class="check">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </span>
+      We don't collect your data.
+    </div>
+    <p>No accounts, no tracking, no analytics, and no servers of our own. Nothing you do in the extension is ever sent to the developer or to any third party.</p>
+    <div class="chips">
+      <span class="chip">No tracking</span>
+      <span class="chip">No accounts</span>
+      <span class="chip">No third-party sharing</span>
+      <span class="chip">No data sold</span>
+    </div>
+  </div>
+
+  <section>
+    <h2>What the extension does</h2>
+    <ul class="list">
+      <li>Runs only on <strong>instagram.com</strong> pages that you open yourself.</li>
+      <li>When you hover a profile picture, it shows a larger preview and can fetch a higher-resolution version of <em>that same picture</em>.</li>
+      <li>Saves an image to your device when — and only when — you click a download button.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Where your data goes (and doesn't)</h2>
+    <p>Every network request the extension makes goes <strong>only to Instagram's own domains</strong> — <code>www.instagram.com</code>, <code>i.instagram.com</code>, and Instagram's image servers — using the session you are already logged into.</p>
+    <p>These requests happen solely in response to your actions: hovering a picture or clicking a download button. No request is ever sent anywhere else, and no intermediary server is involved.</p>
+  </section>
+
+  <section>
+    <h2>What we store</h2>
+    <p>Nothing persistent. The extension does not request Chrome's <code>storage</code> permission and keeps no database. Usernames and image links are held briefly in memory to power the preview and download, then discarded when you close or reload the page.</p>
+  </section>
+
+  <section>
+    <h2>Permissions, in plain terms</h2>
+    <div class="perm">
+      <div class="row"><code>downloads</code><div class="desc">Saves an image to your device after you click a download button. Nothing is ever downloaded without your click.</div></div>
+      <div class="row"><code>contextMenus</code><div class="desc">Adds a single right-click item, &ldquo;Open full-size image&rdquo;.</div></div>
+      <div class="row"><code>instagram.com&nbsp;access</code><div class="desc">Lets the extension find the image under your cursor and fetch its full-resolution URL from Instagram, using your own logged-in session.</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Children's privacy</h2>
+    <p>This extension is a general-purpose utility, is not directed at children, and collects no personal information from anyone.</p>
+  </section>
+
+  <section>
+    <h2>Changes to this policy</h2>
+    <p>If this policy ever changes, the &ldquo;Last updated&rdquo; date above will change with it, and any material change will be reflected in the extension's Chrome Web Store listing.</p>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <p>Questions about this policy? Reach the developer through the extension's Chrome Web Store listing.</p>
+  </section>
+
+  <footer>
+    This extension is an independent, third-party tool. It is not affiliated with, endorsed by, or sponsored by Instagram or Meta Platforms, Inc. &ldquo;Instagram&rdquo; is a trademark of Meta Platforms, Inc., used here only to describe compatibility.
+  </footer>
+</div>
+
+</body>
+</html>

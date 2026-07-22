@@ -1,0 +1,57 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1280px;height:800px;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.root{position:relative;width:1280px;height:800px;background:#fafafa}
+.cap{position:relative;height:158px;display:flex;align-items:center;gap:22px;padding:0 56px;
+  background:linear-gradient(120deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);color:#fff}
+.cap img{width:82px;height:82px;border-radius:20px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.cap h1{font-size:38px;font-weight:800;letter-spacing:-.5px;line-height:1.08}
+.cap p{font-size:20px;font-weight:500;opacity:.92;margin-top:8px}
+.stage{position:relative;height:642px}
+.sil{width:100%;height:100%;display:block}
+.avatar{border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#f7797d,#c471ed,#6a5af9)}
+.photo{background:linear-gradient(135deg,#f6d365,#fda085)}
+.card{position:absolute;width:460px;background:#fff;border:1px solid #dbdbdb;border-radius:10px;
+  box-shadow:0 10px 34px rgba(0,0,0,.10);overflow:hidden}
+.chead{display:flex;align-items:center;gap:12px;padding:12px 14px}
+.chead .avatar{width:44px;height:44px;flex:0 0 auto}
+.uname{font-size:15px;font-weight:700;color:#262626}
+.usub{font-size:12px;color:#8e8e8e;margin-top:2px}
+.cbody{width:460px;height:460px}
+/* --- real extension components --- */
+.preview{position:absolute;width:300px;height:300px;border-radius:50%;border:5px solid #fff;
+  isolation:isolate;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 10px 30px rgba(0,0,0,.26)}
+.preview .avatar{width:100%;height:100%}
+.preview.has-story::before{content:"";position:absolute;inset:-15px;border-radius:50%;z-index:-1;
+  background:conic-gradient(from 0deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75);
+  box-shadow:0 8px 26px rgba(214,41,118,.35)}
+.badge{position:absolute;width:46px;height:46px;display:flex;align-items:center;justify-content:center;
+  border:3px solid #fff;border-radius:50%;background:#0095f6;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.badge svg{width:22px;height:22px}
+.imgdl{position:absolute;width:44px;height:44px;display:flex;align-items:center;justify-content:center;
+  border-radius:50%;background:rgba(0,0,0,.62);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.18)}
+.imgdl svg{width:22px;height:22px}
+.toast{position:absolute;padding:14px 22px;border-radius:12px;background:#262626;color:#fff;
+  font-size:17px;font-weight:600;box-shadow:0 8px 30px rgba(0,0,0,.35);display:flex;align-items:center;gap:10px}
+.toast .dot{width:20px;height:20px;border-radius:50%;background:#2ec27e;display:flex;align-items:center;justify-content:center}
+.toast .dot svg{width:12px;height:12px;stroke:#fff;stroke-width:3;fill:none}
+.pill{position:absolute;background:#fff;border:1px solid #e4e4e4;border-radius:999px;padding:9px 16px;
+  font-size:14px;font-weight:600;color:#262626;box-shadow:0 6px 18px rgba(0,0,0,.10);display:flex;align-items:center;gap:8px}
+.pill .k{color:#8e8e8e;font-weight:700}
+.cursor{position:absolute;width:26px;height:26px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+
+</style></head><body><div class="root">
+<div class="cap"><img src="../icons/icon128.png"><div><h1>See it big, the moment you hover</h1><p>Move over any profile picture — a crisp preview opens right beside it, with the story ring.</p></div></div>
+<div class="stage">
+  <div class="card" style="left:96px;top:96px">
+    <div class="chead">
+      <div class="avatar"><svg class="sil" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><circle cx="50" cy="36" r="17" fill="#fff" opacity="0.92"/><path d="M18 92a32 32 0 0 1 64 0z" fill="#fff" opacity="0.92"/></svg></div>
+      <div><div class="uname">wanderlust.mia</div><div class="usub">Lisbon, Portugal</div></div>
+    </div>
+    <div class="cbody photo" style="background:linear-gradient(135deg,#84fab0,#8fd3f4)"></div>
+  </div>
+  <div class="preview has-story" style="left:600px;top:150px"><div class="avatar"><svg class="sil" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><circle cx="50" cy="36" r="17" fill="#fff" opacity="0.92"/><path d="M18 92a32 32 0 0 1 64 0z" fill="#fff" opacity="0.92"/></svg></div></div>
+  <div class="pill" style="left:600px;top:474px"><span class="k">Click</span> to open full resolution ↗</div>
+  <svg class="cursor" style="left:690px;top:300px" viewBox="0 0 24 24"><path d="M4 2l6 18 3-7 7-3z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>
+  </div>
+</div></body></html>

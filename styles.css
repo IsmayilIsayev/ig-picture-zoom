@@ -1,0 +1,227 @@
+#ig-pp-zoom-preview {
+  position: fixed;
+  z-index: 2147483647;
+  display: none;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#ig-pp-zoom-preview.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+#ig-pp-zoom-preview img {
+  display: block;
+  width: min(380px, 72vmin);
+  height: min(380px, 72vmin);
+  object-fit: cover;
+  border-radius: 50%;
+  /* Instagram style: white border + thin outline + soft shadow */
+  border: 4px solid #ffffff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 12px 40px rgba(0, 0, 0, 0.35);
+  background: #000;
+  pointer-events: auto;
+  cursor: pointer; /* clicking navigates to the full-resolution image */
+}
+
+#ig-pp-zoom-preview img:focus-visible {
+  outline: 3px solid #0095f6;
+  outline-offset: 3px;
+}
+
+/* On Instagram's dark theme, make the border black to match the UI */
+#ig-pp-zoom-preview[data-theme="dark"] img {
+  border-color: #000000;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 12px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* Active story: Instagram gradient ring around the preview */
+#ig-pp-zoom-preview.has-story::before {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    #feda75,
+    #fa7e1e,
+    #d62976,
+    #962fbf,
+    #4f5bd5,
+    #feda75
+  );
+  z-index: -1;
+}
+
+/* HD loading spinner (centered in the preview) */
+#ig-pp-zoom-preview .ig-pp-spinner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: ig-pp-spin 0.8s linear infinite;
+  pointer-events: none;
+  display: none;
+}
+
+@keyframes ig-pp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Hover download button for post images (top-right corner) */
+#ig-pp-img-dl {
+  position: fixed;
+  z-index: 2147483646;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.62);
+  color: #ffffff;
+  cursor: pointer;
+  backdrop-filter: blur(2px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.15);
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+
+#ig-pp-img-dl:hover {
+  background: #0095f6; /* Instagram blue */
+  transform: scale(1.08);
+}
+
+#ig-pp-img-dl:active {
+  transform: scale(0.94);
+}
+
+#ig-pp-img-dl:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+#ig-pp-img-dl svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+}
+
+/* IG-style download badge in the corner of the real profile picture */
+#ig-pp-dl-badge {
+  position: fixed;
+  z-index: 2147483646;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  background: #0095f6; /* Instagram blue */
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+
+#ig-pp-dl-badge:hover {
+  background: #1877f2;
+  transform: scale(1.08);
+}
+
+#ig-pp-dl-badge:active {
+  transform: scale(0.94);
+}
+
+#ig-pp-dl-badge:focus-visible {
+  outline: 2px solid #0095f6;
+  outline-offset: 2px;
+}
+
+#ig-pp-dl-badge svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+}
+
+/* Keep a white border on Instagram's dark theme so the badge stays visible */
+#ig-pp-dl-badge[data-theme="dark"] {
+  border-color: #000000;
+}
+
+/* Transient download-feedback toast */
+#ig-pp-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%) translateY(12px);
+  z-index: 2147483647;
+  max-width: 80vw;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font: 500 13px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #ffffff;
+  background: #262626;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+#ig-pp-toast.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+#ig-pp-toast[data-error="1"] {
+  background: #ed4956; /* Instagram error red */
+}
+
+#ig-pp-toast[data-theme="light"] {
+  background: #ffffff;
+  color: #262626;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+#ig-pp-toast[data-theme="light"][data-error="1"] {
+  background: #ed4956;
+  color: #ffffff;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  #ig-pp-zoom-preview {
+    transition: opacity 0.15s ease;
+  }
+  #ig-pp-zoom-preview.visible {
+    transform: none;
+  }
+  #ig-pp-zoom-preview .ig-pp-spinner {
+    animation: none;
+    border-top-color: #ffffff;
+  }
+  #ig-pp-img-dl,
+  #ig-pp-dl-badge,
+  #ig-pp-toast {
+    transition: none;
+  }
+}
